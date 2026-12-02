@@ -1,29 +1,26 @@
 /* ===== 여기만 수정하세요 ===== */
 const CONFIG = {
-  groom: { name: '김민준', father: '김철수', mother: '이영희', order: '장남' },
-  bride: { name: '이서연', father: '이정호', mother: '박미경', order: '장녀' },
-  date: '2027-05-22T13:00:00+09:00',
+  groom: { name: '이제현', father: '이정희', mother: '', order: '장남' },
+  bride: { name: '장경은', father: '장상훈', mother: '송미정', order: '장녀' },
+  date: '2027-03-07T13:40:00+09:00',
   venue: {
-    name: '더채플 웨딩홀 3층 그랜드홀',
-    address: '서울특별시 강남구 테헤란로 123',
-    tel: '02-1234-5678',
-    lat: 37.5006, lng: 127.0365,
-    // 네이버/카카오 지도 앱 링크를 넣으면 버튼이 앱으로 열립니다 (비워두면 검색 링크 사용)
+    name: 'DMC타워웨딩 3층 라피네홀',
+    address: '서울특별시 마포구 성암로 189 중소기업DMC타워',
+    tel: '1899-1221',
     naverUrl: '', kakaoUrl: '',
     transport: [
-      ['지하철', '2호선 OO역 3번 출구 도보 5분'],
-      ['버스', '간선 000, 지선 0000 OO정류장 하차'],
-      ['주차', '건물 지하주차장 3시간 무료']
+      ['지하철', '6호선 · 공항철도 · 경의중앙선 디지털미디어시티역 8번 출구 (건물 연결)'],
+      ['버스', '지선 6715, 7013A, 7013B, 7737 — 디지털미디어시티역 정류장 하차 (DMC타워웨딩 앞)\n간선 771 — 디지털미디어시티역 2번 출구 하차'],
+      ['자가용', '주소: 서울 마포구 성암로 189\n내비게이션 검색: "DMC타워웨딩" 또는 "중소기업DMC타워"']
     ]
   },
   greeting: '서로 다른 길을 걸어온 두 사람이\n이제 같은 길을 함께 걸어가려 합니다.\n\n저희의 첫걸음에 함께하시어\n따뜻한 축복으로 자리를 빛내주시면\n더없는 기쁨이겠습니다.',
   closing: '바쁘신 중에도 참석하여\n축복해 주시면 감사하겠습니다.',
-  // 사진: images 폴더에 넣고 파일명만 적으세요. 없으면 파스텔 배경이 보입니다.
   cover: 'images/cover.jpg',
-  gallery: ['images/1.jpg','images/2.jpg','images/3.jpg','images/4.jpg','images/5.jpg','images/6.jpg','images/7.jpg'],
+  gallery: ['images/cover.jpg'],
   accounts: {
-    '신랑측': [['신랑 김민준','국민은행','000000-00-000000'],['신랑 아버지 김철수','신한은행','000-000-000000']],
-    '신부측': [['신부 이서연','카카오뱅크','3333-00-0000000'],['신부 어머니 박미경','우리은행','0000-000-000000']]
+    '신랑측': [['신랑 이제현','우리은행','1002-181-543002']],
+    '신부측': [['신부 장경은','우리은행','1002-765-112326']]
   }
 };
 /* ============================= */
@@ -46,7 +43,7 @@ $('#closing').innerHTML = CONFIG.closing.replace(/\n/g, '<br>');
 $('#dateTitle').textContent = dateStr;
 
 // 혼주
-const p = (g) => `<span><b>${g.father}</b> · <b>${g.mother}</b></span><span><span class="rel">의 ${g.order}</span> <b>${g.name}</b></span>`;
+const p = (g) => `<span><b>${g.father}</b>${g.mother ? ' · <b>' + g.mother + '</b>' : ''}</span><span><span class="rel">의 ${g.order}</span> <b>${g.name}</b></span>`;
 $('#parents').innerHTML = p(CONFIG.groom) + p(CONFIG.bride);
 
 // 사진 (없으면 placeholder 유지)
@@ -96,12 +93,12 @@ const v = CONFIG.venue, q = encodeURIComponent(v.name);
 $('#venueName').textContent = v.name;
 $('#venueAddr').textContent = v.address;
 $('#venueTel').innerHTML = `<a href="tel:${v.tel}" style="color:inherit">${v.tel}</a>`;
-$('#mapBox').innerHTML = `<iframe loading="lazy" src="https://maps.google.com/maps?q=${v.lat},${v.lng}&z=16&output=embed"></iframe>`;
+$('#mapBox').innerHTML = `<iframe loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(v.address)}&z=16&output=embed"></iframe>`;
 $('#mapBtns').innerHTML = `
   <a class="btn ghost" target="_blank" href="${v.naverUrl || 'https://map.naver.com/p/search/' + q}">네이버지도</a>
   <a class="btn ghost" target="_blank" href="${v.kakaoUrl || 'https://map.kakao.com/?q=' + q}">카카오맵</a>
-  <a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lng}">구글맵</a>`;
-$('#transport').innerHTML = v.transport.map(([t, x]) => `<h3>${t}</h3><p>${x}</p>`).join('');
+  <a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.address)}">구글맵</a>`;
+$('#transport').innerHTML = v.transport.map(([t, x]) => `<h3>${t}</h3><p>${x.split('\n').join('<br>')}</p>`).join('');
 
 // 계좌
 $('#accounts').innerHTML = Object.entries(CONFIG.accounts).map(([side, list]) => `
