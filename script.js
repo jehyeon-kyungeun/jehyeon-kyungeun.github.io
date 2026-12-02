@@ -89,7 +89,7 @@ viewer.addEventListener('touchstart', e => sx = e.touches[0].clientX);
 viewer.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
 
 // 장소
-const v = CONFIG.venue, q = encodeURIComponent(v.name);
+const v = CONFIG.venue, q = encodeURIComponent('DMC타워웨딩');
 $('#venueName').textContent = v.name;
 $('#venueAddr').textContent = v.address;
 $('#venueTel').innerHTML = `<a href="tel:${v.tel}" style="color:inherit">${v.tel}</a>`;
@@ -97,7 +97,7 @@ $('#mapBox').innerHTML = `<iframe loading="lazy" src="https://maps.google.com/ma
 $('#mapBtns').innerHTML = `
   <a class="btn ghost" target="_blank" href="${v.naverUrl || 'https://map.naver.com/p/search/' + q}">네이버지도</a>
   <a class="btn ghost" target="_blank" href="${v.kakaoUrl || 'https://map.kakao.com/?q=' + q}">카카오맵</a>
-  <a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.address)}">구글맵</a>`;
+  <a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${q}">구글맵</a>`;
 $('#transport').innerHTML = v.transport.map(([t, x]) => `<h3>${t}</h3><p>${x.split('\n').join('<br>')}</p>`).join('');
 
 // 계좌
