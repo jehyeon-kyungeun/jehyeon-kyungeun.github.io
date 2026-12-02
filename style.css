@@ -27,6 +27,7 @@ h2{font-size:22px;margin-bottom:28px}
 
 .greeting{white-space:pre-line;font-size:15px;line-height:2.1;margin-bottom:36px}
 .parents{display:inline-grid;grid-template-columns:auto auto;gap:6px 10px;font-size:15px;text-align:left}
+.parents>span:nth-child(even){text-align:right}
 .parents .rel{color:var(--muted)}
 .parents b{font-weight:600}
 
