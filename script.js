@@ -5,13 +5,13 @@ const CONFIG = {
   date: '2027-03-07T13:40:00+09:00',
   venue: {
     name: 'DMC타워웨딩 3층 라피네홀',
-    address: '서울특별시 마포구 성암로 189 중소기업DMC타워',
+    address: '서울특별시 마포구 성암로 189',
     tel: '1899-1221',
     naverUrl: '', kakaoUrl: '',
     transport: [
       ['지하철', '6호선 · 공항철도 · 경의중앙선 디지털미디어시티역 8번 출구 (건물 연결)'],
       ['버스', '지선 6715, 7013A, 7013B, 7737 — 디지털미디어시티역 정류장 하차 (DMC타워웨딩 앞)\n간선 771 — 디지털미디어시티역 2번 출구 하차'],
-      ['자가용', '주소: 서울 마포구 성암로 189\n내비게이션 검색: "DMC타워웨딩" 또는 "중소기업DMC타워"']
+      ['자가용', '주소: 서울 마포구 성암로 189\n내비게이션 검색: "DMC타워웨딩"']
     ]
   },
   greeting: '서로 다른 길을 걸어온 두 사람이\n이제 같은 길을 함께 걸어가려 합니다.\n\n저희의 첫걸음에 함께하시어\n따뜻한 축복으로 자리를 빛내주시면\n더없는 기쁨이겠습니다.',
@@ -43,7 +43,7 @@ $('#closing').innerHTML = CONFIG.closing.replace(/\n/g, '<br>');
 $('#dateTitle').textContent = dateStr;
 
 // 혼주
-const p = (g) => `<span><b>${g.father}</b>${g.mother ? ' · <b>' + g.mother + '</b>' : ''}</span><span><span class="rel">의 ${g.order}</span> <b>${g.name}</b></span>`;
+const p = (g) => `<span><b>${g.father}</b>${g.mother ? '<br><b>' + g.mother + '</b>' : ''}</span><span><span class="rel">의 ${g.order}</span> <b>${g.name}</b></span>`;
 $('#parents').innerHTML = p(CONFIG.groom) + p(CONFIG.bride);
 
 // 사진 (없으면 placeholder 유지)
