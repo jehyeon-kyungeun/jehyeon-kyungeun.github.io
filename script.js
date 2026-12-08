@@ -19,7 +19,8 @@ const CONFIG = {
   greeting: '8번의 해가 바뀌는 동안\n서로의 곁을 지켜온 두 사람이\n지금처럼 서로를 아끼고 사랑하며\n평생을 함께 걸어가려 합니다.\n\n소중한 걸음으로 함께해 주시어\n저희의 앞날을 따듯하게\n축복해 주신다면 감사하겠습니다.',
   closing: '바쁘신 중에도 참석하여\n축복해 주시면 감사하겠습니다.',
   cover: 'images/cover-main.webp',
-  gallery: Array.from({ length: 20 }, (_, i) => `images/gallery/${String(i + 1).padStart(2, '0')}.jpg`), // 사진은 3·2·3장 격자로 배치됩니다
+  // 갤러리 사진 (images/gallery 안의 파일 번호, 순서대로 3·2·3장 격자로 배치됩니다)
+  gallery: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(n => `images/gallery/${String(n).padStart(2, '0')}.jpg`),
   accounts: {
     '신랑측': [['신랑 이제현','우리은행','1002-181-543002']],
     '신부측': [['신부 장경은','우리은행','1002-765-112326']]
