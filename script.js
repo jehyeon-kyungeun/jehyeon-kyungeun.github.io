@@ -2,22 +2,24 @@
 const CONFIG = {
   groom: { name: '이제현', father: '이정희', mother: '', order: '장남' },
   bride: { name: '장경은', father: '장상훈', mother: '송미정', order: '장녀' },
+  coverNames: 'JeHyeon & KyungEun',
   date: '2027-03-07T13:40:00+09:00',
   venue: {
     name: 'DMC타워웨딩 3층 라피네홀',
     address: '서울특별시 마포구 성암로 189',
     tel: '1899-1221',
     naverUrl: '', kakaoUrl: '',
+    kakaoJsKey: '31f270cba1ed976df7e7abfe2c871e88', // 카카오 지도 JavaScript 키
     transport: [
       ['지하철', '6호선 · 공항철도 · 경의중앙선 디지털미디어시티역 8번 출구 (건물 연결)'],
       ['버스', '지선 6715, 7013A, 7013B, 7737 — 디지털미디어시티역 정류장 하차 (DMC타워웨딩 앞)\n간선 771 — 디지털미디어시티역 2번 출구 하차'],
       ['자가용', '주소: 서울 마포구 성암로 189\n내비게이션 검색: "DMC타워웨딩"']
     ]
   },
-  greeting: '서로 다른 길을 걸어온 두 사람이\n이제 같은 길을 함께 걸어가려 합니다.\n\n저희의 첫걸음에 함께하시어\n따뜻한 축복으로 자리를 빛내주시면\n더없는 기쁨이겠습니다.',
+  greeting: '8번의 해가 바뀌는 동안\n서로의 곁을 지켜온 두 사람이\n지금처럼 서로를 아끼고 사랑하며\n평생을 함께 걸어가려 합니다.\n\n소중한 걸음으로 함께해 주시어\n저희의 앞날을 따듯하게\n축복해 주신다면 감사하겠습니다.',
   closing: '바쁘신 중에도 참석하여\n축복해 주시면 감사하겠습니다.',
-  cover: 'images/cover.jpg',
-  gallery: ['images/cover.jpg'],
+  cover: 'images/cover-main.webp',
+  gallery: Array.from({ length: 20 }, (_, i) => `images/gallery/${String(i + 1).padStart(2, '0')}.jpg`), // 사진은 3·2·3장 격자로 배치됩니다
   accounts: {
     '신랑측': [['신랑 이제현','우리은행','1002-181-543002']],
     '신부측': [['신부 장경은','우리은행','1002-765-112326']]
@@ -26,25 +28,20 @@ const CONFIG = {
 /* ============================= */
 
 const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
 const d = new Date(CONFIG.date);
 const DOW = ['일','월','화','수','목','금','토'];
-const names = `${CONFIG.groom.name} · ${CONFIG.bride.name}`;
 const h = d.getHours(), ampm = h < 12 ? '오전' : '오후';
-const timeStr = `${ampm} ${h % 12 || 12}시${d.getMinutes() ? ' ' + d.getMinutes() + '분' : ''}`;
-const dateStr = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 ${timeStr}`;
+const timeStr = `${h % 12 || 12}시${d.getMinutes() ? ' ' + d.getMinutes() + '분' : ''}`;
+const G = CONFIG.groom, B = CONFIG.bride;
 
-document.title = `${CONFIG.groom.name} ♥ ${CONFIG.bride.name} 결혼합니다`;
-$('#coverNames').textContent = names;
-$('#coverDate').textContent = dateStr;
-$('#coverPlace').textContent = CONFIG.venue.name;
-$('#footNames').textContent = names;
-$('#greeting').textContent = CONFIG.greeting;
-$('#closing').innerHTML = CONFIG.closing.replace(/\n/g, '<br>');
-$('#dateTitle').textContent = dateStr;
+document.title = `${G.name} ♥ ${B.name} 결혼합니다`;
 
-// 혼주
-const p = (g) => `<span><b>${g.father}</b>${g.mother ? '<br><b>' + g.mother + '</b>' : ''}</span><span><span class="rel">의 ${g.order}</span> <b>${g.name}</b></span>`;
-$('#parents').innerHTML = p(CONFIG.groom) + p(CONFIG.bride);
+// 표지
+$('#coverNames').innerHTML = `${G.name.slice(1)} <i>&amp;</i> ${B.name.slice(1)}`;
+$('#coverDate').textContent = `${d.getFullYear()}년 ${pad(d.getMonth() + 1)}월 ${pad(d.getDate())}일 ${DOW[d.getDay()]}요일 ${timeStr}`;
+$('#coverVenue').textContent = CONFIG.venue.name;
+$('#footNames').textContent = `${G.name} & ${B.name}`;
 
 // 사진 (없으면 placeholder 유지)
 function setPhoto(el, src) {
@@ -53,30 +50,39 @@ function setPhoto(el, src) {
   img.src = src;
 }
 setPhoto($('[data-photo=cover]'), CONFIG.cover);
-document.querySelector('meta[property="og:image"]').content = CONFIG.cover;
 
-// 달력
+// 인사말 · 혼주
+$('#greeting').textContent = CONFIG.greeting;
+const p = g => `<span><b>${g.father}</b>${g.mother ? '<br><b>' + g.mother + '</b>' : ''}</span><span><span class="rel">의 ${g.order}</span> <b>${g.name}</b></span>`;
+$('#parents').innerHTML = p(G) + p(B);
+
+// 예식 일정 · 달력
+$('#dateTitle').textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 · ${timeStr}`;
+$('#month').textContent = `${d.getMonth() + 1}월`;
 const first = new Date(d.getFullYear(), d.getMonth(), 1).getDay();
 const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
-let cal = DOW.map((x, i) => `<div class="dow ${i === 0 ? 'sun' : ''}">${x}</div>`).join('');
-cal += '<div></div>'.repeat(first);
-for (let i = 1; i <= last; i++) {
-  const dw = (first + i - 1) % 7;
-  cal += `<div class="day ${dw === 0 ? 'sun' : ''}"><span class="${i === d.getDate() ? 'day on' : ''}">${i}</span></div>`;
-}
-$('#calendar').innerHTML = cal;
+$('#calendar').innerHTML = DOW.map((w, i) => `<span class="dow${i === 0 ? ' sun' : i === 6 ? ' sat' : ''}">${w}</span>`).join('')
+  + '<span></span>'.repeat(first)
+  + [...Array(last)].map((_, i) => `<span class="${i + 1 === d.getDate() ? 'on' : ''}${(first + i) % 7 ? '' : ' sun'}">${i + 1}</span>`).join('');
 
-// D-day
+// 카운트다운 · D-day
+const cd = [...document.querySelectorAll('#countdown [data-u]')];
+const tickDown = () => {
+  const s = Math.max(0, Math.floor((d - Date.now()) / 1000));
+  const v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+  cd.forEach(el => el.textContent = pad(v[el.dataset.u]));
+};
+tickDown(); setInterval(tickDown, 1000);
 const today = new Date(); today.setHours(0,0,0,0);
 const target = new Date(d); target.setHours(0,0,0,0);
 const diff = Math.round((target - today) / 864e5);
-$('#dday').innerHTML = diff > 0 ? `${CONFIG.groom.name}, ${CONFIG.bride.name}의 결혼식이 <b>${diff}일</b> 남았습니다.`
-  : diff === 0 ? '<b>오늘</b>, 결혼합니다.' : '저희의 결혼식에 함께해 주셔서 감사합니다.';
+$('#dday').innerHTML = diff > 0 ? `${G.name.slice(1)} ♥ ${B.name.slice(1)}의 결혼식까지 <b>${diff}일</b> 남았습니다`
+  : diff === 0 ? '<b>오늘</b>, 결혼합니다' : '저희의 결혼식에 함께해 주셔서 감사합니다';
 
 // 갤러리 + 뷰어
 const photos = CONFIG.gallery;
-$('#gallery').innerHTML = photos.map((_, i) => `<div data-photo data-i="${i}"></div>`).join('');
-document.querySelectorAll('#gallery div').forEach((el, i) => setPhoto(el, photos[i]));
+$('#gallery').innerHTML = photos.map((_, i) => `<div data-i="${i}"><div data-photo></div></div>`).join('');
+document.querySelectorAll('#gallery [data-photo]').forEach((el, i) => setPhoto(el, photos[i]));
 let cur = 0;
 const viewer = $('#viewer');
 function show(i) { cur = (i + photos.length) % photos.length; viewer.querySelector('img').src = photos[cur]; viewer.hidden = false; }
@@ -88,17 +94,30 @@ let sx = 0;
 viewer.addEventListener('touchstart', e => sx = e.touches[0].clientX);
 viewer.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
 
-// 장소
+// 오시는 길
 const v = CONFIG.venue, q = encodeURIComponent('DMC타워웨딩');
 $('#venueName').textContent = v.name;
 $('#venueAddr').textContent = v.address;
 $('#venueTel').innerHTML = `<a href="tel:${v.tel}" style="color:inherit">${v.tel}</a>`;
-$('#mapBox').innerHTML = `<iframe loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(v.address)}&z=16&output=embed"></iframe>`;
+// 지도: 카카오 지도 (불러오지 못하면 구글 지도로 대체)
+const googleMap = () => $('#mapBox').innerHTML = `<iframe loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(v.address)}&z=16&output=embed"></iframe>`;
+const sdk = document.createElement('script');
+sdk.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${v.kakaoJsKey}&libraries=services&autoload=false`;
+sdk.onerror = googleMap;
+sdk.onload = () => kakao.maps.load(() => {
+  new kakao.maps.services.Geocoder().addressSearch(v.address, (res, status) => {
+    if (status !== kakao.maps.services.Status.OK) return googleMap();
+    const pos = new kakao.maps.LatLng(res[0].y, res[0].x);
+    const map = new kakao.maps.Map($('#mapBox'), { center: pos, level: 3 });
+    map.setZoomable(false); // 스크롤하다 지도가 확대·축소되지 않게
+    new kakao.maps.Marker({ map, position: pos });
+  });
+});
+document.head.append(sdk);
 $('#mapBtns').innerHTML = `
-  <a class="btn ghost" target="_blank" href="${v.naverUrl || 'https://map.naver.com/p/search/' + q}">네이버지도</a>
-  <a class="btn ghost" target="_blank" href="${v.kakaoUrl || 'https://map.kakao.com/?q=' + q}">카카오맵</a>
-  <a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${q}">구글맵</a>`;
-$('#transport').innerHTML = v.transport.map(([t, x]) => `<h3>${t}</h3><p>${x.split('\n').join('<br>')}</p>`).join('');
+  <a class="btn" target="_blank" href="${v.kakaoUrl || 'https://map.kakao.com/?q=' + q}">카카오맵</a>
+  <a class="btn" target="_blank" href="${v.naverUrl || 'https://map.naver.com/p/search/' + q}">네이버지도</a>`;
+$('#transport').innerHTML = v.transport.map(([t, x]) => `<div><dt>${t}</dt><dd>${x.split('\n').join('<br>')}</dd></div>`).join('');
 
 // 계좌
 $('#accounts').innerHTML = Object.entries(CONFIG.accounts).map(([side, list]) => `
@@ -114,7 +133,6 @@ const copy = async (text, msg) => {
   toast(msg);
 };
 $('#accounts').onclick = e => { const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy, '계좌번호가 복사되었습니다'); };
-$('#copyLink').onclick = () => copy(location.href, '링크가 복사되었습니다');
 $('#shareBtn').onclick = () => navigator.share
   ? navigator.share({ title: document.title, url: location.href }).catch(() => {})
   : copy(location.href, '링크가 복사되었습니다');
@@ -122,3 +140,7 @@ $('#shareBtn').onclick = () => navigator.share
 // 스크롤 등장 효과
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .15 });
 document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+// 모바일 확대(핀치·더블탭) 막기 — iOS Safari는 viewport 설정을 무시하므로 제스처를 직접 차단
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });

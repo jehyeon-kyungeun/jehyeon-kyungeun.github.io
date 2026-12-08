@@ -2,79 +2,82 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>모바일 청첩장</title>
 <meta property="og:title" content="결혼합니다">
 <meta property="og:description" content="저희 두 사람이 사랑으로 하나 되는 날, 소중한 분들을 초대합니다.">
-<meta property="og:image" content="images/cover.jpg">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<meta property="og:image" content="images/cover-main.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="app">
 
-  <!-- 표지 -->
-  <section class="cover">
-    <div class="cover-photo" data-photo="cover"></div>
-    <div class="cover-text">
-      <p class="en">WE ARE GETTING MARRIED</p>
-      <h1 id="coverNames"></h1>
-      <p id="coverDate"></p>
-      <p id="coverPlace"></p>
+  <!-- 표지: 사진 위에 글자 -->
+  <section class="cover" data-photo="cover">
+    <h1 class="cover-title"><img src="images/title.svg" alt="Wedding Day!"></h1>
+    <div class="cover-info">
+      <p class="cover-names" id="coverNames"></p>
+      <p class="cover-date" id="coverDate"></p>
+      <p class="cover-venue" id="coverVenue"></p>
     </div>
   </section>
 
   <!-- 인사말 -->
   <section class="center fade">
-    <p class="en label">INVITATION</p>
-    <h2>초대합니다</h2>
+    <h2 class="sec-title">초대합니다</h2>
     <p id="greeting" class="greeting"></p>
     <div class="parents" id="parents"></div>
   </section>
 
-  <!-- 달력 -->
-  <section class="center fade gray">
-    <p class="en label">WEDDING DAY</p>
-    <h2 id="dateTitle"></h2>
-    <div id="calendar" class="calendar"></div>
+  <!-- 예식 일정 -->
+  <section class="center fade" id="date">
+    <h2 class="sec-title">예식 일정</h2>
+    <p id="dateTitle" class="sub"></p>
+    <div class="cal-card">
+      <p id="month" class="cal-month"></p>
+      <div id="calendar" class="calendar"></div>
+      <div class="countdown" id="countdown">
+        <div><small>Day</small><b data-u="d">00</b></div><i>:</i>
+        <div><small>Hour</small><b data-u="h">00</b></div><i>:</i>
+        <div><small>Minute</small><b data-u="m">00</b></div><i>:</i>
+        <div><small>Second</small><b data-u="s">00</b></div>
+      </div>
+    </div>
     <p id="dday" class="dday"></p>
   </section>
 
   <!-- 갤러리 -->
-  <section class="center fade">
-    <p class="en label">GALLERY</p>
-    <h2>갤러리</h2>
+  <section class="center fade gallery-sec" id="gallery-sec">
+    <h2 class="sec-title">갤러리</h2>
     <div id="gallery" class="gallery"></div>
+    <p class="note">사진을 누르면 크게 볼 수 있어요</p>
   </section>
 
   <!-- 오시는 길 -->
-  <section class="center fade gray">
-    <p class="en label">LOCATION</p>
-    <h2>오시는 길</h2>
-    <p id="venueName" class="venue-name"></p>
-    <p id="venueAddr" class="muted"></p>
-    <p id="venueTel" class="muted"></p>
+  <section class="center fade" id="location">
+    <h2 class="sec-title">오시는 길</h2>
     <div class="map-box" id="mapBox"></div>
     <div class="btn-row" id="mapBtns"></div>
-    <div class="transport" id="transport"></div>
+    <p class="venue-name" id="venueName"></p>
+    <p class="sub"><span id="venueAddr"></span> · <span id="venueTel"></span></p>
+    <dl class="transport" id="transport"></dl>
   </section>
 
   <!-- 마음 전하실 곳 -->
-  <section class="center fade">
-    <p class="en label">ACCOUNT</p>
-    <h2>마음 전하실 곳</h2>
-    <p class="muted">참석이 어려우신 분들을 위해<br>계좌번호를 안내드립니다.</p>
+  <section class="center fade" id="love">
+    <h2 class="sec-title">마음 전하실 곳</h2>
     <div id="accounts" class="accounts"></div>
   </section>
 
-  <!-- 마무리 -->
-  <section class="center fade gray footer">
-    <p id="closing"></p>
-    <div class="btn-row">
-      <button class="btn" id="shareBtn">청첩장 공유하기</button>
-      <button class="btn ghost" id="copyLink">링크 복사</button>
-    </div>
-    <p class="en copy">© <span id="footNames"></span></p>
+  <!-- 공유 · 마무리 -->
+  <section class="center footer">
+    <button class="share" id="shareBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8"/></svg>
+      <span>공유하기</span>
+    </button>
+    <p class="foot-names" id="footNames"></p>
+    <p class="eyebrow small">Wedding Invitation</p>
   </section>
 </main>
 
