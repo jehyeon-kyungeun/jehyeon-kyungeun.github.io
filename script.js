@@ -39,7 +39,7 @@ document.title = `${G.name} ♥ ${B.name} 결혼합니다`;
 
 // 표지
 $('#coverNames').innerHTML = `${G.name.slice(1)} <i>&amp;</i> ${B.name.slice(1)}`;
-$('#coverDate').textContent = `${d.getFullYear()}년 ${pad(d.getMonth() + 1)}월 ${pad(d.getDate())}일 ${DOW[d.getDay()]}요일 ${timeStr}`;
+$('#coverDate').textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 ${timeStr}`;
 $('#coverVenue').textContent = CONFIG.venue.name;
 $('#footNames').textContent = `${G.name} & ${B.name}`;
 
