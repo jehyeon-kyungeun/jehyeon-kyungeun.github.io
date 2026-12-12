@@ -20,7 +20,7 @@ const CONFIG = {
   closing: '바쁘신 중에도 참석하여\n축복해 주시면 감사하겠습니다.',
   cover: 'images/cover-main.webp',
   // 갤러리 사진 (images/gallery 안의 파일 번호, 순서대로 3·2·3장 격자로 배치됩니다)
-  gallery: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(n => `images/gallery/${String(n).padStart(2, '0')}.jpg`),
+  gallery: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16].map(n => `images/gallery/${String(n).padStart(2, '0')}.jpg`),
   accounts: {
     '신랑측': [['신랑 이제현','우리은행','1002-181-543002']],
     '신부측': [['신부 장경은','우리은행','1002-765-112326']]
@@ -42,7 +42,6 @@ document.title = `${G.name} ♥ ${B.name} 결혼합니다`;
 $('#coverNames').innerHTML = `${G.name.slice(1)} <i>&amp;</i> ${B.name.slice(1)}`;
 $('#coverDate').textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 ${timeStr}`;
 $('#coverVenue').textContent = CONFIG.venue.name;
-$('#footNames').textContent = `${G.name} & ${B.name}`;
 
 // 사진 (없으면 placeholder 유지)
 function setPhoto(el, src) {
@@ -84,11 +83,29 @@ $('#dday').innerHTML = diff > 0 ? `${G.name.slice(1)} ♥ ${B.name.slice(1)}의 
 const photos = CONFIG.gallery;
 $('#gallery').innerHTML = photos.map((_, i) => `<div data-i="${i}"><div data-photo></div></div>`).join('');
 document.querySelectorAll('#gallery [data-photo]').forEach((el, i) => setPhoto(el, photos[i]));
+const galleryMore = $('#galleryMore');
+galleryMore.hidden = photos.length <= 8;
+galleryMore.onclick = () => {
+  const expanded = $('#gallery').classList.toggle('expanded');
+  galleryMore.classList.toggle('expanded', expanded);
+  galleryMore.setAttribute('aria-label', expanded ? '갤러리 접기' : '갤러리 더보기');
+  galleryMore.setAttribute('aria-expanded', String(expanded));
+};
 let cur = 0;
 const viewer = $('#viewer');
 function show(i) { cur = (i + photos.length) % photos.length; viewer.querySelector('img').src = photos[cur]; viewer.hidden = false; }
-$('#gallery').onclick = e => { const t = e.target.closest('[data-i]'); if (t) show(+t.dataset.i); };
+$('#gallery').onclick = e => {
+  const t = e.target.closest('[data-i]');
+  if (t) {
+    e.stopPropagation();
+    show(+t.dataset.i);
+  }
+};
 viewer.querySelector('.close').onclick = () => viewer.hidden = true;
+viewer.onclick = e => { if (e.target === viewer) viewer.hidden = true; };
+document.addEventListener('click', e => {
+  if (!viewer.hidden && !viewer.contains(e.target)) viewer.hidden = true;
+});
 viewer.querySelector('.prev').onclick = () => show(cur - 1);
 viewer.querySelector('.next').onclick = () => show(cur + 1);
 let sx = 0;
