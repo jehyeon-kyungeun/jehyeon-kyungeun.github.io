@@ -20,7 +20,7 @@ const CONFIG = {
   closing: '바쁘신 중에도 참석하여\n축복해 주시면 감사하겠습니다.',
   cover: 'images/cover-main.webp',
   // 갤러리 사진 (images/gallery 안의 파일 번호, 순서대로 3·2·3장 격자로 배치됩니다)
-  gallery: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16].map(n => `images/gallery/${String(n).padStart(2, '0')}.jpg`),
+  gallery: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17].map(n => `images/gallery/${String(n).padStart(2, '0')}.jpg`),
   accounts: {
     '신랑측': [['신랑 이제현','우리은행','1002-181-543002']],
     '신부측': [['신부 장경은','우리은행','1002-765-112326']]
@@ -33,7 +33,7 @@ const pad = n => String(n).padStart(2, '0');
 const d = new Date(CONFIG.date);
 const DOW = ['일','월','화','수','목','금','토'];
 const h = d.getHours(), ampm = h < 12 ? '오전' : '오후';
-const timeStr = `${h % 12 || 12}시${d.getMinutes() ? ' ' + d.getMinutes() + '분' : ''}`;
+const timeStr = `${h}시${d.getMinutes() ? ' ' + d.getMinutes() + '분' : ''}`;
 const G = CONFIG.groom, B = CONFIG.bride;
 
 document.title = `${G.name} ♥ ${B.name} 결혼합니다`;
